@@ -126,7 +126,12 @@
     <!-- justify-content-center centres the row grid columns on the screen -->
     <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 justify-content-center g-4 mx-auto" style="max-width: 1200px;">
     <% for(let list of allListings){ %>
-        <a href="/listings/<%= list._id %>" class="listing-link text-dark text-decoration-none">
+        <a
+        href="/listings/<%= list._id %>"
+        class="listing-link text-dark text-decoration-none"
+        data-location="<%= list.location || '' %>"
+        data-country="<%= list.country || '' %>"
+        >
         <div class="col d-flex justify-content-center">
             <div class="card listing-card" style="width: 20rem;">
             <img class="card-img-top" src="<%= list.image.url %>" alt="listing_image" style="height: 15rem; object-fit: cover;">
