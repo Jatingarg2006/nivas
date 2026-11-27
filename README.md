@@ -1,25 +1,26 @@
+# Nivas – Discover Stays, Find Your Place
 
-# 🌍 Wanderlust
+Nivas is a full-stack accommodation discovery and booking platform that allows users to explore places to stay, share property listings, and exchange experiences through reviews and ratings.
 
-Wanderlust is a full-stack web application designed to help users discover and share interesting places to stay. Users can explore property listings, view detailed information, create their own listings, and share experiences through reviews and ratings.
+Whether discovering a new destination or sharing a property, Nivas provides a platform to explore and manage accommodation listings.
 
-## 🌐 Live Demo
+## Live Demo
 
-🚀 **[Explore Wanderlust](https://wanderlust-3q3v.onrender.com)**
+**[Explore Nivas](https://wanderlust-3q3v.onrender.com)**
 
-## ✨ Features
+## Features
 
-- **User Authentication:** Register, log in, and log out securely.
-- **Explore Listings:** Browse available properties and discover new places.
-- **Create Listings:** Add properties with titles, descriptions, locations, prices, and images.
-- **Manage Listings:** Edit and delete your own property listings.
+- **User Authentication:** Secure registration, login, and logout.
+- **Explore Properties:** Browse accommodation listings and discover places to stay.
+- **Create Listings:** Add properties with descriptions, locations, prices, and images.
+- **Listing Management:** Edit and delete your own property listings.
 - **Image Uploads:** Upload and manage property images using Cloudinary.
-- **Reviews & Ratings:** Share experiences and rate properties.
-- **Authorization:** Ensure users can modify only their own listings and reviews.
-- **Responsive Design:** Enjoy a user-friendly interface across different screen sizes.
-- **Error Handling:** Handle invalid inputs and application errors.
+- **Reviews & Ratings:** Share feedback and rate properties.
+- **Authorization:** Restrict listing and review modifications to their respective owners.
+- **Responsive Interface:** Access the platform across different screen sizes.
+- **Error Handling:** Handle invalid requests and application errors.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Technologies |
 |---|---|
@@ -30,9 +31,7 @@ Wanderlust is a full-stack web application designed to help users discover and s
 | Session Management | Express-session, Connect-Mongo |
 | Image Storage | Cloudinary |
 
-## 💻 Run Locally
-
-Want to explore the project or run it on your own machine? Follow these steps.
+## Getting Started
 
 ### Prerequisites
 
@@ -40,27 +39,29 @@ Want to explore the project or run it on your own machine? Follow these steps.
 - MongoDB Atlas account
 - Cloudinary account
 
-### 1. Clone the Repository
+### Installation
+
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/Jatingarg2006/Wanderlust.git
+git clone https://github.com/Jatingarg2006/nivas.git
 ```
 
-### 2. Navigate to the Project Directory
+**2. Navigate to the project directory**
 
 ```bash
-cd Wanderlust
+cd nivas
 ```
 
-### 3. Install Dependencies
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+**4. Configure environment variables**
 
-Create a `.env` file in the root directory and add the following variables:
+Create a `.env` file in the root directory:
 
 ```env
 ATLASDB_URL=your_mongodb_connection_string
@@ -70,11 +71,11 @@ CLOUD_API_KEY=your_cloudinary_api_key
 CLOUD_API_SECRET=your_cloudinary_api_secret
 ```
 
-Replace the placeholder values with your actual credentials.
+Replace the placeholder values with your own credentials.
 
-**Note:** Never upload your `.env` file or expose your private credentials on GitHub.
+**Never upload your `.env` file or expose private credentials on GitHub.**
 
-### 5. Start the Application
+**5. Start the application**
 
 ```bash
 node app.js
@@ -82,36 +83,36 @@ node app.js
 
 Open your browser and visit:
 
-http://localhost:8080
+`http://localhost:8080`
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
-Wanderlust/
+nivas/
 │
-├── controllers/       # Handles application logic
+├── controllers/       # Application logic
 ├── init/              # Database initialization
-├── models/            # Database models
-├── public/            # Static files (CSS, JavaScript, images)
-├── routes/            # Application routes
+├── models/            # Mongoose models
+├── public/            # CSS, JavaScript and images
+├── routes/            # Express routes
 ├── utils/             # Utility functions
 ├── views/             # EJS templates
 │
 ├── middleware.js      # Custom middleware
 ├── schema.js          # Validation schemas
-├── app.js             # Main application file
-├── package.json       # Dependencies and scripts
+├── app.js             # Application entry point
+├── package.json       # Project dependencies
 └── README.md          # Project documentation
 ```
 
-## 🔮 Future Improvements
+## Future Enhancements
 
 - Advanced property search and filtering.
 - Interactive maps and location-based discovery.
-- Improved property recommendations.
-- Enhanced user experience.
+- Personalized property recommendations.
+- Enhanced booking experience.
 
-## 👨‍💻 Author
+## Author
 
 **Jatin Garg**
 
@@ -119,6 +120,4 @@ Wanderlust/
 
 ---
 
-⭐ If you find this project interesting, consider giving it a star!
-
-**Built with ❤️ by Jatin Garg**
+Built with ❤️ by Jatin Garg.
