@@ -43,7 +43,7 @@
             <hr>
 
             <!-- Buttons placed side-by-side using a simple row -->
-             <% if(currUser && currUser._id.equals(one.owner._id)){ %>
+             <% if(currUser && one.owner && currUser._id.equals(one.owner._id)){ %>
 
             <div class="row">
               <div class="col-6">
