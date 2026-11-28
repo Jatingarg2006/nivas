@@ -23,7 +23,11 @@
             </div>
           
           <div class="card-body">
-            <p class="card-text">Owned by <i><%= one.owner.username %></i></p><br>
+            <% if (one.owner) { %>
+                <p class="card-text">Owned by <i><%= one.owner.username %></i></p><br>
+            <% } else { %>
+                <p class="card-text">Owned by <i>Nivas</i></p><br>
+            <% } %>
             <!-- Description -->
             <p class="card-text"><%= one.description %></p>
             

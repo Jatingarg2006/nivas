@@ -1,23 +1,37 @@
+require("dotenv").config();
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const mongoose = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const MONGO_URL = process.env.ATLASDB_URL;
 
-main().then( () => {
+main().then(() => {
     console.log("database connected");
-}).catch( (err) => {
+    initdb();
+}).catch((err) => {
     console.log(err);
 });
 
-async function main(){
+async function main() {
     await mongoose.connect(MONGO_URL);
 }
 
 const initdb = async () => {
-    await Listing.deleteMany({});
-    await Listing.insertMany(initData.data);
-    console.log("data was initialized");
-}
+    try {
+        for (let listing of initData.data) {
+            const exists = await Listing.findOne({ title: listing.title });
 
-initdb();
+            if (!exists) {
+                await Listing.create(listing);
+            }
+        }
+
+    console.log("data was initialized");
+    } catch (err) {
+        console.log(err);
+    } finally {
+        await mongoose.connection.close();
+    }
+}
