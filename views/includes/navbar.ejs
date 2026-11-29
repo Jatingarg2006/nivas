@@ -1,72 +1,165 @@
 <style>
-  .search-btn{
-    background-color: #fe424d;
-    color: #fff;
-    border-radius: 25px;
-    padding: 0 1rem 0 1rem;
+  .nivas-navbar {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 14px 0;
   }
-  .search-btn:hover{
-    background-color: #fe424d;
-    color: #fff;
+
+  .nivas-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fe424d;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
   }
-  .search-btn i{
-    display: inline;
-    margin-right: 0.5rem;
+
+  .nivas-brand:hover {
+    color: #e73540;
+  }
+
+  .nivas-brand i {
+    font-size: 27px;
+  }
+
+  .nivas-link {
+    color: #333 !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.2s;
+  }
+
+  .nivas-link:hover {
+    color: #fe424d !important;
+  }
+
+  .nivas-search {
+    width: 320px;
   }
 
   .search-inp {
     border-radius: 25px;
-    padding: 0.5rem 3rem 0.5rem 3rem;
+    padding: 10px 18px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+  }
+
+  .search-inp:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 2px rgba(254, 66, 77, 0.12);
+  }
+
+  .search-btn {
+    background: #fe424d;
+    color: white;
+    border-radius: 25px;
+    padding: 8px 18px;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .search-btn:hover {
+    background: #e73540;
+    color: white;
+  }
+
+  .nivas-auth {
+    border: 1px solid #eee;
+    border-radius: 25px;
+    padding: 5px 14px;
+    transition: 0.2s;
+  }
+
+  .nivas-auth:hover {
+    background: #f8f8f8;
+  }
+
+  @media (max-width: 991px) {
+    .nivas-search {
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    .nivas-link {
+      margin: 5px 0;
+    }
+
+    .nivas-auth {
+      display: inline-block;
+      margin-top: 8px;
+    }
   }
 </style>
 
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a href="/listings"><i class="fa-solid fa-compass" style="font-size: 30px; color: red;"></i></a>
-    
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<nav class="navbar navbar-expand-lg nivas-navbar">
+  <div class="container-fluid px-lg-5">
+
+    <a href="/listings" class="nivas-brand">
+      <i class="fa-solid fa-compass"></i>
+      <span>Nivas</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
-    
-    <!-- Unified collapse container -->
+
     <div class="collapse navbar-collapse" id="navbarNav">
-      <!-- Left side links (me-auto pushes everything else to the right) -->
-      <ul class="navbar-nav me-auto">
-        <!-- <li class="nav-item">
-          <a class="nav-link text-black" href="/listings">Home</a>
-        </li> -->
+
+      <ul class="navbar-nav ms-lg-4 me-auto">
         <li class="nav-item">
-          <a class="nav-link text-black" href="/listings">Explore</a>
+          <a class="nav-link nivas-link" href="/listings">Explore</a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link text-black" href="/listings/new">Airbnb your home</a>
+          <a class="nav-link nivas-link" href="/listings/new">List your property</a>
         </li>
       </ul>
 
-      <div class="navbar-nav me-auto">
-        <form class="d-flex" role="search">
-          <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" id="listingSearch"/>
-          <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+      <div class="navbar-nav me-lg-auto">
+        <form class="d-flex nivas-search" role="search">
+          <input
+            class="form-control me-2 search-inp"
+            type="search"
+            placeholder="Search destinations"
+            id="listingSearch"
+          />
+
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
+          </button>
         </form>
       </div>
-      
-      <!-- Right side links (Sign up, Log in, Log out) -->
-      <ul class="navbar-nav">
-        <% if(typeof currentUser === 'undefined' || !currentUser){ %> 
+
+      <ul class="navbar-nav align-items-lg-center">
+
+        <% if(typeof currentUser === 'undefined' || !currentUser){ %>
+
           <li class="nav-item">
-            <a class="nav-link text-black" href="/signup"><b>Sign up</b></a>
+            <a class="nav-link nivas-link" href="/signup">Sign up</a>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link text-black" href="/login"><b>Log in</b></a>
+            <a class="nav-link nivas-link nivas-auth" href="/login">
+              <i class="fa-regular fa-user me-1"></i> Log in
+            </a>
           </li>
+
         <% } else { %>
+
           <li class="nav-item">
-            <a class="nav-link text-black" href="/logout"><b>Log out</b></a>
+            <a class="nav-link nivas-link nivas-auth" href="/logout">
+              Log out
+            </a>
           </li>
+
         <% } %>
+
       </ul>
+
     </div>
   </div>
 </nav>
-
-<script src="/js/script.js"></script>

@@ -1,56 +1,102 @@
+
 <% layout("layouts/boilerplate") -%>
-<body>
-    <h2 class="text-center mt-2 mb-4">Edit This Listing Data</h2>
 
-    <div class="offset-3">
-        <form class="mb-3" method="post" action="/listings/<%= one._id %>?_method=put" enctype="multipart/form-data">
-        
-        <!-- Title Input -->
-        <div class="mb-3 col-8">
-          <label for="title" class="form-label fw-bold">Title</label>
-          <input type="text" class="form-control" id="title" name="title" value="<%= one.title %>" required>
+<div class="form-page">
+    <div class="form-card">
+        <div class="form-heading">
+            <h2>Edit your property</h2>
+            <p>Update your property details and keep your listing accurate.</p>
         </div>
 
-        <!-- Description Textarea -->
-        <div class="mb-3 col-8">
-          <label for="description" class="form-label fw-bold">Description</label>
-          <textarea class="form-control" id="description" name="description" rows="3" required><%= one.description %></textarea>
-        </div>
+        <form method="post" action="/listings/<%= one._id %>?_method=put" enctype="multipart/form-data">
 
-        <div class="mb-3 col-8">
-          Original Listing Image <br>
-          <img src="<%= originalImageUrl %>" alt="" width="300px" height="200px">
-        </div>
+            <div class="mb-4">
+                <label for="title" class="form-label">Property title</label>
+                <input
+                    type="text"
+                    class="form-control listing-input"
+                    id="title"
+                    name="title"
+                    value="<%= one.title %>"
+                    required
+                >
+            </div>
 
-        <!-- Image URL Input -->
-        <div class="mb-3 col-8">
-          <label for="image" class="form-label fw-bold">Upload New Image</label>
-          <input type="file" class="form-control" id="image" name="listing[image]">
-        </div>
+            <div class="mb-4">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                    class="form-control listing-input"
+                    id="description"
+                    name="description"
+                    rows="5"
+                    required
+                ><%= one.description %></textarea>
+            </div>
 
-        <!-- Price Input -->
-        <div class="mb-3 col-8">
-          <label for="price" class="form-label fw-bold">Price</label>
-          <input type="number" class="form-control" id="price" name="price" value="<%= one.price %>" required>
-        </div>
+            <div class="mb-4">
+                <label class="form-label">Current property image</label>
+                <div class="edit-image-preview">
+                    <img src="<%= originalImageUrl %>" alt="<%= one.title %>">
+                </div>
+            </div>
 
-        <!-- Country Input -->
-        <div class="mb-3 col-8">
-          <label for="country" class="form-label fw-bold">Country</label>
-          <input type="text" class="form-control" id="country" name="country" value="<%= one.country %>" required>
-        </div>
+            <div class="mb-4">
+                <label for="image" class="form-label">Upload a new image</label>
+                <input
+                    type="file"
+                    class="form-control listing-input"
+                    id="image"
+                    name="listing[image]"
+                    accept="image/*"
+                >
+                <small class="form-hint">Leave empty to keep the current image.</small>
+            </div>
 
-        <!-- Location Input -->
-        <div class="mb-3 col-8">
-          <label for="location" class="form-label fw-bold">Location</label>
-          <input type="text" class="form-control" id="location" name="location" value="<%= one.location %>" required>
-        </div>
+            <div class="mb-4">
+                <label for="price" class="form-label">Price per night (₹)</label>
+                <input
+                    type="number"
+                    class="form-control listing-input"
+                    id="price"
+                    name="price"
+                    value="<%= one.price %>"
+                    min="0"
+                    step="any"
+                    required
+                >
+            </div>
 
-        <!-- Submit Button -->
-         <div>
-            <button type="submit" class="btn btn-primary mt-2 update-btn">Update Listing</button>
-         </div>
-      </form>
+            <div class="form-row">
+                <div class="mb-4">
+                    <label for="country" class="form-label">Country</label>
+                    <input
+                        type="text"
+                        class="form-control listing-input"
+                        id="country"
+                        name="country"
+                        value="<%= one.country %>"
+                        required
+                    >
+                </div>
+
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location</label>
+                    <input
+                        type="text"
+                        class="form-control listing-input"
+                        id="location"
+                        name="location"
+                        value="<%= one.location %>"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/listings/<%= one._id %>" class="form-cancel">Cancel</a>
+                <button type="submit" class="btn form-submit">Save Changes</button>
+            </div>
+
+        </form>
     </div>
-
-</body>
+</div>

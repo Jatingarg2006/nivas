@@ -1,174 +1,310 @@
 <% layout("layouts/boilerplate") -%>
-<% if(message && message.length>0){ %> 
-    <div class="col-md-5 mx-auto mt-2"> 
-        <div class="alert alert-secondary alert-dismissible fade show" role="alert" style="font-size: 0.9rem; padding-top: 0.5rem; padding-bottom: 0.5rem;"> 
-            <span class="w-100 text-center d-block"><%= message %></span> 
-        </div> 
-    </div> 
-<%}%>
+
+<% if(message && message.length>0){ %>
+    <div class="col-md-5 mx-auto mt-2">
+        <div class="alert alert-secondary alert-dismissible fade show" role="alert" style="font-size: 0.9rem;">
+            <span class="w-100 text-center d-block"><%= message %></span>
+        </div>
+    </div>
+<% } %>
 
 <style>
     #filters {
         display: flex;
+        align-items: center;
         flex-wrap: wrap;
-        gap: 24px;       /* Adds uniform spacing between items */
-        padding: 16px;
-        margin-left: 60px;
-        margin-bottom: 0.5rem;
-        margin-top: 1rem;
+        gap: 28px;
+        padding: 16px 24px;
+        margin: 12px auto 25px;
+        max-width: 1350px;
     }
 
     .filter {
         display: flex;
-        flex-direction: column; /* Stacks the icon above the text */
-        align-items: center;    /* Centers items horizontally */
+        flex-direction: column;
+        align-items: center;
         text-align: center;
-        min-width: 60px;       /* Ensures consistent layout sizing */
+        min-width: 65px;
         cursor: pointer;
-        opacity: 0.7;
+        color: #717171;
+        transition: 0.2s ease;
+        flex-shrink: 0;
     }
 
-    .filter:hover{
-        opacity: 1;
+    .filter:hover {
+        color: #fe424d;
+        transform: translateY(-2px);
     }
 
     .filter i {
-        font-size: 20px;
-        margin-bottom: 6px;
-        }
+        font-size: 21px;
+        margin-bottom: 7px;
+    }
+
     .filter p {
         margin: 0;
         font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
     }
 
-    .tax-info{
+    .tax-info {
         display: none;
+        color: #717171;
+        font-size: 12px;
     }
 
-    .tax-toggle{
-        border: 1px solid black;
-        border-radius: 1rem;
-        height: 3.25rem;
-        padding: 1rem;
-        margin-left: 1rem;
+    .tax-toggle {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 12px 15px;
+        margin-left: auto;
         display: flex;
         align-items: center;
+        font-size: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .tax-toggle .form-check-input {
+        cursor: pointer;
+    }
+
+    .listings-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 24px;
+        max-width: 1350px;
+        margin: 0 auto;
+        padding: 0 24px 40px;
+    }
+
+    .listing-link {
+        display: block;
+        min-width: 0;
+        color: #222;
+        text-decoration: none;
+    }
+
+    .listing-card {
+        width: 100%;
+        border: none;
+        background: transparent;
+        transition: transform 0.25s ease;
+    }
+
+    .listing-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .listing-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        background: #f2f2f2;
+    }
+
+    .listing-image {
+        width: 100%;
+        height: 245px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+    }
+
+    .listing-card:hover .listing-image {
+        transform: scale(1.04);
+    }
+
+    .listing-card .card-body {
+        padding: 13px 2px 0;
+    }
+
+    .listing-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 7px;
+        color: #222;
+    }
+
+    .listing-price {
+        font-size: 14px;
+        color: #555;
+        margin: 0;
+    }
+
+    .listing-price strong {
+        color: #222;
+        font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+        .listings-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        #filters {
+            gap: 20px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .listings-grid {
+            grid-template-columns: 1fr;
+            padding: 0 18px 30px;
+            gap: 25px;
+        }
+
+        .listing-image {
+            height: 260px;
+        }
+
+        #filters {
+            padding: 12px 18px;
+            gap: 20px;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+        }
+
+        .tax-toggle {
+            margin-left: 0;
+        }
     }
 </style>
 
-<body>
-    <!-- Centres the page heading -->
-    <!-- <h3 class="text-center my-4">All Listings</h3> -->
-    <div id="filters"> 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-fire"></i></div> 
-            <p>Trending</p> 
-        </div> 
+<div id="filters">
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-bed"></i></div> 
-            <p>Rooms</p> 
-        </div>
-        
-        <div class="filter"> 
-            <div><i class="fa-solid fa-mountain-city"></i></div> 
-            <p>Iconic Cities</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-fire"></i>
+        <p>Trending</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-mountain"></i></div> 
-            <p>Mountains</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-bed"></i>
+        <p>Rooms</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-brands fa-fort-awesome"></i></div> 
-            <p>Castles</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-mountain-city"></i>
+        <p>Iconic Cities</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-person-swimming"></i></div> 
-            <p>Amazing Pools</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-mountain"></i>
+        <p>Mountains</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-campground"></i></div> 
-            <p>Camping</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-brands fa-fort-awesome"></i>
+        <p>Castles</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-cow"></i></div> 
-            <p>Farms</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-person-swimming"></i>
+        <p>Amazing Pools</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-snowflake"></i></div> 
-            <p>Arctic</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-campground"></i>
+        <p>Camping</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-igloo"></i></div> 
-            <p>Domes</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-cow"></i>
+        <p>Farms</p>
+    </div>
 
-        <div class="filter"> 
-            <div><i class="fa-solid fa-ship"></i></div> 
-            <p>Houseboats</p> 
-        </div>
+    <div class="filter">
+        <i class="fa-solid fa-snowflake"></i>
+        <p>Arctic</p>
+    </div>
 
-        <div class="tax-toggle">
-            <div class="form-check-reverse form-switch">
-                <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
-            </div>
+    <div class="filter">
+        <i class="fa-solid fa-igloo"></i>
+        <p>Domes</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-ship"></i>
+        <p>Houseboats</p>
+    </div>
+
+    <div class="tax-toggle">
+        <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+            <label class="form-check-label" for="flexSwitchCheckDefault">
+                Display total after taxes
+            </label>
         </div>
     </div>
 
-    <!-- justify-content-center centres the row grid columns on the screen -->
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 justify-content-center g-4 mx-auto" style="max-width: 1200px;">
+</div>
+
+<div class="listings-grid">
+
     <% for(let list of allListings){ %>
+
         <a
-        href="/listings/<%= list._id %>"
-        class="listing-link text-dark text-decoration-none"
-        data-location="<%= list.location || '' %>"
-        data-country="<%= list.country || '' %>"
+            href="/listings/<%= list._id %>"
+            class="listing-link"
+            data-location="<%= list.location || '' %>"
+            data-country="<%= list.country || '' %>"
         >
-        <div class="col d-flex justify-content-center">
-            <div class="card listing-card" style="width: 20rem;">
-            <img class="card-img-top" src="<%= list.image.url %>" alt="listing_image" style="height: 15rem; object-fit: cover;">
-            <div class="card-body text-center">
-                <p class="card-text">
-                <strong><%= list.title %></strong> <br>
-                ₹<span class="price-display" data-price="<%= list.price %>"><%= list.price.toLocaleString("en-IN") %></span> / night
-                <i class="tax-info" style="display: none;">(incl. 18% GST)</i>
-                </p>
+
+            <div class="card listing-card">
+
+                <div class="listing-image-wrapper">
+                    <img
+                        class="listing-image"
+                        src="<%= list.image.url %>"
+                        alt="<%= list.title %>"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="card-body">
+
+                    <p class="listing-title">
+                        <%= list.title %>
+                    </p>
+
+                    <p class="listing-price">
+                        <strong>₹<span class="price-display" data-price="<%= list.price %>"><%= list.price.toLocaleString("en-IN") %></span></strong>
+                        / night
+                        <i class="tax-info">(incl. 18% GST)</i>
+                    </p>
+
+                </div>
+
             </div>
-            </div>
-        </div>
+
         </a>
+
     <% } %>
-    </div>
-</body>
+
+</div>
 
 <script>
-  let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+    let taxSwitch = document.getElementById("flexSwitchCheckDefault");
 
-  if (taxSwitch) {
-    taxSwitch.addEventListener("change", () => {
-      let priceElements = document.getElementsByClassName("price-display");
-      let taxInfos = document.getElementsByClassName("tax-info");
+    if (taxSwitch) {
+        taxSwitch.addEventListener("change", () => {
+            let priceElements = document.getElementsByClassName("price-display");
+            let taxInfos = document.getElementsByClassName("tax-info");
 
-      for (let i = 0; i < priceElements.length; i++) {
-        let basePrice = Number(priceElements[i].dataset.price);
+            for (let i = 0; i < priceElements.length; i++) {
+                let basePrice = Number(priceElements[i].dataset.price);
 
-        if (taxSwitch.checked) {
-          let totalWithTax = Math.round(basePrice * 1.18);
-          priceElements[i].innerText = totalWithTax.toLocaleString("en-IN");
-          taxInfos[i].style.display = "inline";
-        } else {
-          priceElements[i].innerText = basePrice.toLocaleString("en-IN");
-          taxInfos[i].style.display = "none";
-        }
-      }
-    });
-  }
+                if (taxSwitch.checked) {
+                    let totalWithTax = Math.round(basePrice * 1.18);
+                    priceElements[i].innerText = totalWithTax.toLocaleString("en-IN");
+                    taxInfos[i].style.display = "inline";
+                } else {
+                    priceElements[i].innerText = basePrice.toLocaleString("en-IN");
+                    taxInfos[i].style.display = "none";
+                }
+            }
+        });
+    }
 </script>

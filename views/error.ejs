@@ -1,0 +1,18 @@
+
+<% layout("layouts/boilerplate") -%>
+
+<div class="error-page">
+    <div class="error-card">
+        <h1><%= status %></h1>
+
+        <h2>
+            <%= status === 404 ? "Page Not Found" : "Something Went Wrong" %>
+        </h2>
+
+        <p><%= message %></p>
+
+        <a href="/listings" class="btn btn-dark">
+            Back to Home
+        </a>
+    </div>
+</div>

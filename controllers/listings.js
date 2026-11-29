@@ -2,6 +2,7 @@ const Listing = require("../models/listing");
 const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken  = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
+const expressError = require("../utils/expressError.js");
 
 module.exports.index = async (req, res, next) => {
     try {
@@ -30,20 +31,31 @@ module.exports.renderNewForm = (req, res, next) => {
     }
 };
 
-module.exports.showListing = async (req,res,next) => {
-    try{
-        let {id} = req.params;
-        const one = await Listing.findById(id).populate({
-            path: "reviews", populate: {path: "author"}})
-            .populate("owner");
-        if(!one){
-            res.send("Listing does not Exist!");
-            next(err);
+module.exports.showListing = async (req, res, next) => {
+    try {
+        let { id } = req.params;
+
+        if (!id.match(/^[0-9a-fA-F]{24}$/)) {
+            throw new expressError(404, "Listing not found!");
         }
-        
-        res.render("./listings/listData.ejs", {one, message: req.flash("success"), currUser: req.user});
-    }
-    catch(err){
+
+        const one = await Listing.findById(id)
+            .populate({
+                path: "reviews",
+                populate: { path: "author" }
+            })
+            .populate("owner");
+
+        if (!one) {
+            throw new expressError(404, "Listing not found!");
+        }
+
+        res.render("./listings/listData.ejs", {
+            one,
+            message: req.flash("success"),
+            currUser: req.user
+        });
+    } catch (err) {
         next(err);
     }
 };
