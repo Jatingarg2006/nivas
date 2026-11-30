@@ -17,4 +17,5 @@ router.route("/login")
 
 router.get("/logout", userController.logout);
 
+router.get("/my-listings", userController.renderMyListings);
 module.exports = router;

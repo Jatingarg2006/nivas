@@ -1,0 +1,66 @@
+
+<% layout("layouts/boilerplate") -%>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-semibold mb-1">My Listings</h2>
+            <p class="text-muted mb-0">Manage your properties on Nivas</p>
+        </div>
+        <a href="/listings/new" class="btn btn-dark">
+            <i class="fa-solid fa-plus me-1"></i> Add Property
+        </a>
+    </div>
+
+    <div class="mb-4">
+        <span class="text-muted">Total properties:</span>
+        <strong><%= myListings.length %></strong>
+    </div>
+
+    <% if(myListings.length === 0) { %>
+        <div class="text-center py-5 border rounded-3">
+            <i class="fa-regular fa-building fa-3x text-muted mb-3"></i>
+            <h5>No properties listed yet</h5>
+            <p class="text-muted">Start sharing your property with guests.</p>
+            <a href="/listings/new" class="btn btn-dark">List Your Property</a>
+        </div>
+    <% } else { %>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <% for(let listing of myListings) { %>
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img
+                            src="<%= listing.image.url %>"
+                            class="card-img-top"
+                            alt="<%= listing.title %>"
+                            style="height: 220px; object-fit: cover;"
+                        >
+
+                        <div class="card-body">
+                            <h5 class="card-title"><%= listing.title %></h5>
+                            <p class="text-muted mb-2">
+                                <i class="fa-solid fa-location-dot me-1"></i>
+                                <%= listing.location %>, <%= listing.country %>
+                            </p>
+                            <p class="fw-semibold mb-3">
+                                ₹<%= listing.price.toLocaleString("en-IN") %>
+                                <span class="text-muted fw-normal">/ night</span>
+                            </p>
+
+                            <div class="d-flex gap-2">
+                                <a href="/listings/<%= listing._id %>"
+                                   class="btn btn-outline-dark btn-sm flex-fill">
+                                    View
+                                </a>
+                                <a href="/listings/<%= listing._id %>/edit"
+                                   class="btn btn-dark btn-sm flex-fill">
+                                    Edit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    <% } %>
+</div>

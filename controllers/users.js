@@ -41,3 +41,18 @@ module.exports.logout = (req,res, next) => {
         res.redirect("/listings");
     })
 };
+
+module.exports.renderMyListings = async (req, res, next) => {
+    try {
+        if (!req.isAuthenticated()) {
+            req.flash("success", "You must be logged in!");
+            return res.redirect("/login");
+        }
+
+        const myListings = await Listing.find({ owner: req.user._id });
+
+        res.render("users/myListings.ejs", { myListings });
+    } catch (err) {
+        next(err);
+    }
+};
